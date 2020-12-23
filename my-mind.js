@@ -762,6 +762,15 @@ MM.Item.prototype.startEditing = function() {
 	this._dom.text.focus(); /* switch to 2b */
 	document.execCommand("styleWithCSS", null, false);
 
+	if (window.getSelection) { //ie11 10 9 ff safari
+		var range = window.getSelection(); //create range
+		if(range.isCollapsed) //if nothing is selected
+		{
+        	range.selectAllChildren(this._dom.text); //range selectall
+			range.collapseToEnd(); // move cursor to end
+		}
+	}
+
 	this._dom.text.addEventListener("input", this);
 	this._dom.text.addEventListener("keydown", this);
 	this._dom.text.addEventListener("blur", this);
