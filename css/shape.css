@@ -34,7 +34,7 @@
 
 #port > .item > .children > .item > .content {
 	border-width: 1px;
-	font-size: 120%;
+	font-size: 100%;
 }
 
 .item .icon {
