@@ -33,11 +33,11 @@
 /* 1st children */
 
 #port > .item > .children > .item > .content {
-	border-width: 2px;
+	border-width: 1px;
 	font-size: 120%;
 }
 
 .item .icon {
 	margin: 0 0.5em 0 0;
-	font-size: x-large;
+	font-size: medium;
 }

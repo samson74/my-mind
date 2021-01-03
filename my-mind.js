@@ -2200,7 +2200,7 @@ if (!MM.isMac()) {
 MM.Layout = Object.create(MM.Repo, {
 	ALL: {value: []},
 	SPACING_RANK: {value: 4},
-	SPACING_CHILD: {value: 4},
+	SPACING_CHILD: {value: 8},
 });
 
 MM.Layout.getAll = function() {

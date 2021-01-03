@@ -52,18 +52,18 @@
 }
 
 .status {
-	font-size: 150%;
+	font-size: 100%;
 	line-height: 0.8;
 }
 
 .status.yes:after {
 	content: "✔";
-	color: #0f0;
+	color: #0c0;
 }
 
 .status.no:after {
 	content: "✘";
-	color: #f00;
+	color: #c00;
 }
 
 canvas {
