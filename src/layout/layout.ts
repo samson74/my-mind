@@ -11,7 +11,7 @@ const OPPOSITE: Record<Direction, Direction> = {
 }
 
 export default abstract class Layout {
-	protected SPACING_CHILD = 4;
+	protected SPACING_CHILD = 8;
 
 	constructor(readonly id:string, readonly label:string, protected childDirection: Direction="right") {
 		repo.set(this.id, this);

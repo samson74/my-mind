@@ -16,14 +16,14 @@ svg > .item {
 
 	// first children
 	> .item > foreignObject > .content {
-		border-width: 2px;
+		border-width: 1px;
 		font-size: 120%;
 	}
 }
 
 .item {
 	.cut { opacity: 0.5; }
-	.icon { font-size: x-large; }
+	.icon { font-size: medium; }
 	foreignObject { overflow: visible; } // shadow
 
 	.content {
@@ -53,16 +53,16 @@ svg > .item {
 	}
 
 	.status {
-		font-size: 150%;
+		font-size: 100%;
 		line-height: 1;
 		&.yes::after {
 			content: "✔";
-			color: #0f0;
+			color: #0c0;
 		}
 
 		&.no::after {
 			content: "✘";
-			color: #f00;
+			color: #c00;
 		}
 	}
 
