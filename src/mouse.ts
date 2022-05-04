@@ -57,7 +57,10 @@ export function init(port_: HTMLElement) {
 		if (!deltaY) { return; }
 
 		let dir: -1 | 1 = (deltaY > 0 ? -1 : 1);
-		app.currentMap.adjustFontSize(dir);
+		if(e.ctrlKey)
+			app.currentMap.adjustFontSize(dir);
+		else
+			app.currentMap.moveBy([0,-deltaY]);
 	});
 
 	port.addEventListener("contextmenu", e => {
