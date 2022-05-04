@@ -3928,8 +3928,6 @@ ${text}`);
     }
   };
   async function init14() {
-    let response = await fetch("map.css");
-    css = await response.text();
   }
 
   // .js/keyboard.js
@@ -4582,4 +4580,89 @@ ${text}`);
     currentMap && currentMap.ensureItemVisibility(currentItem);
   }
   init19();
+
+  // .js/vscode-ext.js
+  var VscodeExt = class {
+    constructor() {
+      this.vscode_api = typeof acquireVsCodeApi != "undefined" ? acquireVsCodeApi() : void 0;
+      this._initialized = false;
+      this._timeout = null;
+    }
+    debounce(func, wait, immediate) {
+      let timeout;
+      return () => {
+        let context = this;
+        let args = arguments;
+        let later = function() {
+          timeout = null;
+          if (!immediate)
+            func.apply(context, args);
+        };
+        var callNow = immediate && !timeout;
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+        if (callNow)
+          func.apply(context, args);
+      };
+    }
+    vscodeMessage(event) {
+      const message = event.data;
+      switch (message.type) {
+        case "update":
+          const text = message.text;
+          this._initialized = false;
+          this.updateContent(text);
+          this._initialized = true;
+          return;
+      }
+    }
+    updateContent(text) {
+      let json;
+      try {
+        if (!text) {
+          showMap(new Map2());
+        } else {
+          let format = repo6.get("native");
+          let json2 = format.from(text);
+          showMap(Map2.fromJSON(json2));
+        }
+      } catch {
+        return;
+      }
+    }
+    updateTextDocument() {
+      let format = repo6.get("native");
+      var json = currentMap.toJSON();
+      var dataContent = format === null || format === void 0 ? void 0 : format.to(json);
+      this.vscode_api.postMessage({ type: "changed", data: dataContent });
+    }
+    delayUpdateTextDocument() {
+      clearTimeout(this._timeout);
+      this._timeout = setTimeout(this.updateTextDocument.bind(this), 500);
+    }
+    handleMessage(message, publisher, data) {
+      switch (message) {
+        case "item-change":
+          if (this._initialized)
+            this.delayUpdateTextDocument();
+          break;
+      }
+    }
+    init() {
+      window.addEventListener("message", this.vscodeMessage.bind(this));
+      subscribe("item-change", this);
+      this.vscode_api.postMessage({ type: "ready" });
+      document.querySelector("#ui").querySelector("p").style.display = "none";
+      repo.get("save").execute = function() {
+      };
+      repo.get("save-as").execute = function() {
+      };
+      repo.get("load").execute = function() {
+      };
+      repo.get("new").execute = function() {
+      };
+    }
+  };
+  var vscExt = new VscodeExt();
+  vscExt.init();
 })();

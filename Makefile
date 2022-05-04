@@ -7,6 +7,7 @@ ESBUILD := $(BIN)/esbuild
 JS := .js
 FLAG := $(JS)/.tsflag
 APP := my-mind.js
+EXAPP := vscode-ext.js
 STYLE := my-mind.css map.css
 
 all: $(APP) $(STYLE)
@@ -15,7 +16,7 @@ all: $(APP) $(STYLE)
 	$(LESSC) css/$*.less > $@
 
 $(APP): $(FLAG)
-	$(ESBUILD) --bundle $(JS)/$(APP) > $@
+	$(ESBUILD) --bundle $(JS)/$(EXAPP) > $@
 
 $(FLAG): $(shell find src -type f)
 	$(TSC) -p src
