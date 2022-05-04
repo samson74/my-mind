@@ -528,6 +528,15 @@ export default class Item {
 		this.dom.text.focus();
 		document.execCommand("styleWithCSS", false, "false");
 
+		if (window.getSelection) { //ie11 10 9 ff safari
+			var range = window.getSelection(); //create range
+			if(range!.isCollapsed) //if nothing is selected
+			{
+				range!.selectAllChildren(this.dom.text); //range selectall
+				range!.collapseToEnd(); // move cursor to end
+			}
+		}
+
 		this.dom.text.addEventListener("input", this);
 		this.dom.text.addEventListener("keydown", this);
 		this.dom.text.addEventListener("blur", this);
