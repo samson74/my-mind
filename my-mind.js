@@ -565,7 +565,7 @@
       this.id = id;
       this.label = label;
       this.childDirection = childDirection;
-      this.SPACING_CHILD = 4;
+      this.SPACING_CHILD = 8;
       repo2.set(this.id, this);
     }
     get option() {
@@ -3546,6 +3546,13 @@ ${text}`);
       this.dom.text.contentEditable = "true";
       this.dom.text.focus();
       document.execCommand("styleWithCSS", false, "false");
+      if (window.getSelection) {
+        var range = window.getSelection();
+        if (range.isCollapsed) {
+          range.selectAllChildren(this.dom.text);
+          range.collapseToEnd();
+        }
+      }
       this.dom.text.addEventListener("input", this);
       this.dom.text.addEventListener("keydown", this);
       this.dom.text.addEventListener("blur", this);
@@ -3987,7 +3994,10 @@ ${text}`);
         return;
       }
       let dir = deltaY > 0 ? -1 : 1;
-      currentMap.adjustFontSize(dir);
+      if (e.ctrlKey)
+        currentMap.adjustFontSize(dir);
+      else
+        currentMap.moveBy([0, -deltaY]);
     });
     port2.addEventListener("contextmenu", (e) => {
       onDragEnd(e);

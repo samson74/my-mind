@@ -10,14 +10,14 @@ svg > .item > .toggle {
   display: none;
 }
 svg > .item > .item > foreignObject > .content {
-  border-width: 2px;
+  border-width: 1px;
   font-size: 120%;
 }
 .item .cut {
   opacity: 0.5;
 }
 .item .icon {
-  font-size: x-large;
+  font-size: medium;
 }
 .item foreignObject {
   overflow: visible;
@@ -52,16 +52,16 @@ svg > .item > .item > foreignObject > .content {
   content: ")";
 }
 .item .status {
-  font-size: 150%;
+  font-size: 100%;
   line-height: 1;
 }
 .item .status.yes::after {
   content: "✔";
-  color: #0f0;
+  color: #0c0;
 }
 .item .status.no::after {
   content: "✘";
-  color: #f00;
+  color: #c00;
 }
 .item .toggle {
   cursor: pointer;
