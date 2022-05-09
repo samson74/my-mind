@@ -7,6 +7,9 @@ import * as app from "./my-mind.js";
 
 
 let css = "";
+export function setMapCss(inCss:string){
+	css = inCss;
+}
 
 const UPDATE_OPTIONS = {
 	children: true

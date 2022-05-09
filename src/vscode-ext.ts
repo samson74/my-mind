@@ -1,7 +1,7 @@
 import * as app from "./my-mind.js";
 import { repo as formatRepo, getByName } from "./format/format.js";
 import * as pubsub from "./pubsub.js";
-import MindMap, { Jsonified } from "./map.js";
+import MindMap, { Jsonified, setMapCss } from "./map.js";
 import { repo as commandRepo, Key } from "./command/command.js";
 
 export default class VscodeExt {
@@ -59,6 +59,9 @@ export default class VscodeExt {
 				this.updateContent(text);
 				this._initialized = true;
 
+				return;
+			case 'updateMapCss':
+				setMapCss(message.text);
 				return;
 		}	
 	}
