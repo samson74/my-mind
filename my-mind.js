@@ -4630,6 +4630,12 @@ ${text}`);
         case "updateMapCss":
           setMapCss(message.text);
           return;
+        case "saveAsPng":
+          this.doSaveAsImage("png");
+          return;
+        case "saveAsSvg":
+          this.doSaveAsImage("svg");
+          return;
       }
     }
     updateContent(text) {
@@ -4663,6 +4669,11 @@ ${text}`);
             this.delayUpdateTextDocument();
           break;
       }
+    }
+    async doSaveAsImage(format) {
+      let imgBackend = repo5.get("image");
+      let url = await imgBackend.save(format);
+      imgBackend.download(url);
     }
     init() {
       window.addEventListener("message", this.vscodeMessage.bind(this));

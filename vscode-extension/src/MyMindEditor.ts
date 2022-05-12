@@ -20,10 +20,15 @@ export class MyMindEditorProvider implements vscode.CustomTextEditorProvider {
 	public static register(context: vscode.ExtensionContext): vscode.Disposable {
 		const provider = new MyMindEditorProvider(context);
 		const providerRegistration = vscode.window.registerCustomEditorProvider(MyMindEditorProvider.viewType, provider);
+		vscode.commands.registerCommand(this.cmdSaveAsPng,provider.doSaveAsPng,provider);
+		vscode.commands.registerCommand(this.cmdSaveAsSvg,provider.doSaveAsSvg,provider);
 		return providerRegistration;
 	}
 
 	private static readonly viewType = 'mindmap.mymind';
+	private static readonly cmdSaveAsPng = 'mymind.saveAs.png';
+	private static readonly cmdSaveAsSvg = 'mymind.saveAs.svg';
+	private theWebView:vscode.Webview | null = null;
 
 	constructor(
 		private readonly context: vscode.ExtensionContext
@@ -45,6 +50,7 @@ export class MyMindEditorProvider implements vscode.CustomTextEditorProvider {
 		};
 		webviewPanel.webview.html = this.getHtmlForWebview(webviewPanel.webview);
 
+		this.theWebView = webviewPanel.webview;
 		const mapCss = this.getMapCss();
 
 		function updateWebview() {
@@ -77,6 +83,7 @@ export class MyMindEditorProvider implements vscode.CustomTextEditorProvider {
 		// Make sure we get rid of the listener when our editor is closed.
 		webviewPanel.onDidDispose(() => {
 			changeDocumentSubscription.dispose();
+			this.theWebView = null;
 		});
 
 		// Receive message from the webview.
@@ -174,5 +181,25 @@ export class MyMindEditorProvider implements vscode.CustomTextEditorProvider {
 			text);
 
 		return vscode.workspace.applyEdit(edit);
+	}
+	/**
+	 * export to png image file.
+	 */
+	public doSaveAsPng(){
+		if(this.theWebView){
+			this.theWebView.postMessage({
+				type: 'saveAsPng'
+			});
+		}
+	}
+	/**
+	 * export to png image file.
+	 */
+	public doSaveAsSvg(){
+		if(this.theWebView){
+			this.theWebView.postMessage({
+				type: 'saveAsSvg'
+			});
+		}
 	}
 }

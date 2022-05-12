@@ -3,7 +3,7 @@
 	"displayName": "mindmap(mymind)",
 	"description": "mymind is a mindmap tool based on pure h5.",
 	"icon": "mymind/logo/logo256.png",
-	"version": "0.0.2",
+	"version": "0.1.0",
 	"publisher": "samson74",
 	"private": true,
 	"license": "MIT",
@@ -32,7 +32,25 @@
 					}
 				]
 			}
-		]
+		],
+		"commands": [
+			{
+				"command": "mymind.saveAs.png",
+				"title": "mymind: Export to image(.png)"
+			},
+			{
+				"command": "mymind.saveAs.svg",
+				"title": "mymind: Export to image(.svg)"
+			}
+		],
+		"menus": {
+			"commandPalette": [
+			  {
+				"command": "mymind.saveAs.png",
+				"when": "true"
+			  }
+			]
+		  }
 	},
 	"scripts": {
 		"vscode:prepublish": "npm run compile",

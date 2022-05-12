@@ -1,8 +1,10 @@
 import * as app from "./my-mind.js";
-import { repo as formatRepo, getByName } from "./format/format.js";
+import Format, { repo as formatRepo, getByName } from "./format/format.js";
 import * as pubsub from "./pubsub.js";
 import MindMap, { Jsonified, setMapCss } from "./map.js";
 import { repo as commandRepo, Key } from "./command/command.js";
+import { repo as backendRepo } from "./backend/backend.js"
+import ImageBackend, {Format as ImgFormat} from "./backend/image.js";
 
 export default class VscodeExt {
     // @ts-ignore
@@ -63,6 +65,12 @@ export default class VscodeExt {
 			case 'updateMapCss':
 				setMapCss(message.text);
 				return;
+			case 'saveAsPng':
+				this.doSaveAsImage("png");
+				return;
+			case 'saveAsSvg':
+				this.doSaveAsImage("svg");
+					return;
 		}	
 	}
 	/**
@@ -102,6 +110,11 @@ export default class VscodeExt {
 					this.delayUpdateTextDocument();
 			break;
 		}
+	}
+	async doSaveAsImage(format:string){
+		let imgBackend:ImageBackend = <ImageBackend>backendRepo.get("image");
+		let url = await imgBackend.save(format as ImgFormat);
+		imgBackend.download(url);
 	}
 	init(){
 		// Handle messages sent from the extension to the webview
