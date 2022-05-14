@@ -47,7 +47,11 @@
 			"commandPalette": [
 			  {
 				"command": "mymind.saveAs.png",
-				"when": "true"
+				"when": "resourceExtname == .mymind"
+			  },
+			  {
+				"command": "mymind.saveAs.svg",
+				"when": "resourceExtname == .mymind"
 			  }
 			]
 		  }
