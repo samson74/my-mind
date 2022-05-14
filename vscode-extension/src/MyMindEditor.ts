@@ -105,16 +105,23 @@ export class MyMindEditorProvider implements vscode.CustomTextEditorProvider {
 
 	/**
 	 * Get the static map.css file content.
+	 * 字体文件嵌入的font-awesome.min-embed.css,附加到map.css中，解决导出svg和png时字体图标不能显示
 	 */
 	private getMapCss(): string {
 		// Local path to script and css for the webview
-		const onDiskPath = vscode.Uri.file(path.join(this.context.extensionPath, 'mymind', 'map.css'));
-		const fileContent =
+		let onDiskPath = vscode.Uri.file(path.join(this.context.extensionPath, 'mymind', 'map.css'));
+		const mapCssContent =
 		process.platform === 'win32'
 			? fs.readFileSync(onDiskPath.path.slice(1)).toString()
 			: fs.readFileSync(onDiskPath.path).toString();
 
-		return fileContent;
+		onDiskPath = vscode.Uri.file(path.join(this.context.extensionPath, 'mymind', 'font-awesome.min-embed.css'));
+		const fontCssContent =
+		process.platform === 'win32'
+			? fs.readFileSync(onDiskPath.path.slice(1)).toString()
+			: fs.readFileSync(onDiskPath.path).toString();
+
+		return mapCssContent + fontCssContent;
 	}
 	/**
 	 * Get the static html used for the mymind editor webviews.

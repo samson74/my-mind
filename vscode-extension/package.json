@@ -3,7 +3,7 @@
 	"displayName": "mindmap(mymind)",
 	"description": "mymind is a mindmap tool based on pure h5.",
 	"icon": "mymind/logo/logo256.png",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"publisher": "samson74",
 	"private": true,
 	"license": "MIT",
